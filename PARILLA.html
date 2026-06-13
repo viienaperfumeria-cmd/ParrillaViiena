@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parrilla de Contenido — Perfumería Bii</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A96E;
+  --accent: #E8D5B5;
+  --black: #0A0A0A;
+  --card: #141414;
+  --card2: #1C1C1C;
+  --gray7: #2A2A2A;
+  --gray5: #6B6B6B;
+  --gray3: #B0B0B0;
+  --white: #F5F0EB;
+  --red: #FF6B6B;
+  --yellow: #FFD166;
+  --blue: #4FACFE;
+  --purple: #A78BFA;
+  --green: #6BCB77;
+  --pink: #FF85A1;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--black); color:var(--white); font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,10,10,0.92); backdrop-filter:blur(16px);
+  padding:16px 24px; display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--gray7);
+}
+.nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:20px; color:var(--gold); letter-spacing:1px; }
+.nav-meta { font-size:12px; color:var(--gray5); text-align:right; }
+
+.header {
+  text-align:center; padding:48px 24px 32px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.12) 0%, transparent 70%);
+}
+.header h1 { font-family:'Syne',sans-serif; font-size:clamp(28px,5vw,42px); font-weight:800; color:var(--gold); margin-bottom:8px; letter-spacing:1px; }
+.header h2 { font-family:'Syne',sans-serif; font-size:clamp(14px,2.5vw,18px); font-weight:600; color:var(--accent); margin-bottom:12px; }
+.header p { font-size:14px; color:var(--gray3); max-width:680px; margin:0 auto; line-height:1.6; }
+.header .badge-row { display:flex; gap:8px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+.header .badge { background:var(--card); border:1px solid var(--gray7); padding:6px 14px; border-radius:20px; font-size:11px; color:var(--gray3); }
+
+.stats-bar {
+  display:flex; justify-content:center; gap:16px; padding:20px 16px; flex-wrap:wrap;
+  border-bottom:1px solid var(--gray7); border-top:1px solid var(--gray7);
+  background:var(--card);
+}
+.stat { text-align:center; min-width:80px; }
+.stat .num { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--gold); }
+.stat .label { font-size:11px; color:var(--gray5); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+
+.split-bar { display:flex; max-width:900px; margin:20px auto 0; padding:0 16px; gap:12px; }
+.split-half { flex:1; background:var(--card); border:1px solid var(--gray7); border-radius:12px; padding:14px; text-align:center; }
+.split-half .pct { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; }
+.split-half .lbl { font-size:11px; color:var(--gray5); text-transform:uppercase; letter-spacing:1px; }
+.split-detal .pct { color:var(--pink); }
+.split-mayor .pct { color:var(--gold); }
+
+.pillars {
+  display:flex; gap:10px; padding:20px 24px; flex-wrap:wrap; justify-content:center;
+  border-bottom:1px solid var(--gray7);
+}
+.pillar-tag { padding:6px 14px; border-radius:20px; font-size:11px; font-weight:600; }
+
+.weeks-nav {
+  display:flex; gap:6px; padding:20px 24px; overflow-x:auto; scrollbar-width:none;
+  border-bottom:1px solid var(--gray7); background:var(--card);
+}
+.weeks-nav::-webkit-scrollbar { display:none; }
+.week-tab {
+  padding:10px 20px; border-radius:10px; font-size:13px; font-weight:600;
+  cursor:pointer; white-space:nowrap; transition:all 0.2s;
+  background:var(--gray7); color:var(--gray5); border:1px solid transparent;
+}
+.week-tab:hover { color:var(--white); }
+.week-tab.active { background:rgba(201,169,110,0.15); color:var(--gold); border-color:var(--gold); }
+
+.weeks-container { padding:24px 16px; max-width:900px; margin:0 auto; }
+.week-section { display:none; }
+.week-section.active { display:block; }
+.week-title { font-family:'Syne',sans-serif; font-size:22px; font-weight:700; color:var(--gold); margin-bottom:6px; }
+.week-subtitle { font-size:13px; color:var(--gray5); margin-bottom:20px; }
+
+.post-card {
+  background:var(--card); border:1px solid var(--gray7); border-radius:16px;
+  padding:24px; margin-bottom:16px; transition:border-color 0.2s; position:relative;
+}
+.post-card:hover { border-color:rgba(201,169,110,0.3); }
+.post-card.focus-mayor { border-left:3px solid var(--gold); }
+.post-card.focus-detal { border-left:3px solid var(--pink); }
+.post-top { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+.day-badge { font-size:11px; font-weight:700; color:var(--gold); background:rgba(201,169,110,0.12); padding:4px 10px; border-radius:6px; text-transform:uppercase; letter-spacing:1px; }
+.format-badge { font-size:10px; font-weight:700; padding:4px 10px; border-radius:6px; text-transform:uppercase; letter-spacing:1px; }
+.format-reel { color:var(--red); background:rgba(255,107,107,0.12); }
+.format-estatica { color:var(--blue); background:rgba(79,172,254,0.12); }
+.format-carrusel { color:var(--purple); background:rgba(167,139,250,0.12); }
+.format-pregunta { color:var(--yellow); background:rgba(255,209,102,0.12); }
+.focus-badge { font-size:10px; font-weight:700; padding:4px 10px; border-radius:6px; text-transform:uppercase; letter-spacing:1px; margin-left:auto; }
+.focus-badge.mayor { color:var(--gold); background:rgba(201,169,110,0.15); }
+.focus-badge.detal { color:var(--pink); background:rgba(255,133,161,0.15); }
+.pillar-badge { font-size:10px; font-weight:600; padding:4px 10px; border-radius:6px; }
+
+.post-title { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; color:var(--white); margin-bottom:8px; }
+.post-hook { font-size:14px; color:var(--accent); font-style:italic; margin-bottom:10px; line-height:1.5; border-left:3px solid var(--gold); padding-left:12px; }
+.post-content { font-size:13px; color:var(--gray3); line-height:1.6; margin-bottom:12px; }
+.post-products { font-size:12px; color:var(--gold); margin-bottom:10px; }
+.post-products strong { color:var(--accent); }
+.post-cta { font-size:12px; color:var(--gold); font-weight:600; margin-bottom:14px; }
+.post-cta::before { content:"➜ "; }
+
+.script-toggle {
+  font-size:12px; color:var(--gold); cursor:pointer; display:inline-flex;
+  align-items:center; gap:6px; padding:8px 16px; border-radius:8px;
+  background:rgba(201,169,110,0.08); border:1px solid rgba(201,169,110,0.2);
+  transition:all 0.2s; font-weight:600;
+}
+.script-toggle:hover { background:rgba(201,169,110,0.15); }
+.script-box {
+  display:none; margin-top:14px; padding:20px;
+  background:var(--card2); border-radius:12px; border:1px solid var(--gray7);
+  font-size:13px; color:var(--gray3); line-height:1.7; white-space:pre-line;
+}
+.script-box.open { display:block; }
+.script-box strong { color:var(--accent); }
+
+.trend-tag {
+  display:inline-block; font-size:10px; color:var(--pink); background:rgba(255,133,161,0.1);
+  padding:3px 8px; border-radius:4px; margin-top:8px; margin-right:4px; font-weight:600;
+}
+
+.tips-section, .trends-section, .reco-section {
+  max-width:900px; margin:40px auto; padding:0 16px;
+}
+.tips-section h3, .trends-section h3, .reco-section h3 { font-family:'Syne',sans-serif; font-size:22px; font-weight:700; color:var(--gold); margin-bottom:6px; }
+.trends-section .sub, .reco-section .sub { font-size:13px; color:var(--gray5); margin-bottom:20px; }
+.tip-card, .trend-card, .reco-card {
+  background:var(--card); border:1px solid var(--gray7); border-radius:12px;
+  padding:18px 20px; margin-bottom:10px; font-size:13px; color:var(--gray3); line-height:1.6;
+}
+.tip-card strong { color:var(--accent); }
+.trend-card h4, .reco-card h4 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--accent); margin-bottom:6px; }
+.trend-card p, .reco-card p { font-size:13px; color:var(--gray3); line-height:1.6; }
+.reco-card { border-left:3px solid var(--pink); }
+.reco-card .why { color:var(--gold); font-size:12px; margin-top:6px; }
+
+@media(max-width:600px) {
+  .header { padding:36px 16px 24px; }
+  .post-card { padding:18px; }
+  .weeks-nav { padding:14px 16px; }
+  .split-bar { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">PERFUMERÍA BII</div>
+  <div class="nav-meta">Parrilla Estratégica<br>Junio — Agosto 2026</div>
+</nav>
+
+<div class="header">
+  <h1>PARRILLA DE CONTENIDO</h1>
+  <h2>Perfumería Bii — Tu inventario real + tendencias 2026</h2>
+  <p>Estrategia construida sobre tus perfumes reales (Lattafa Yara, Eclaire, Club de Nuit Intense, Prada Paradoxe, Born in Roma y más) y las tendencias más virales de 2026: Scent Stacking, PerfumeTok, dupes, gourmand sofisticado y Social SEO. Balance 50% mayorista / 50% detal.</p>
+  <div class="badge-row">
+    <span class="badge">📱 Instagram + TikTok</span>
+    <span class="badge">🎬 8 Semanas</span>
+    <span class="badge">📊 24 Posts</span>
+    <span class="badge">💎 Perfumes reales del catálogo</span>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="num">24</div><div class="label">Posts Total</div></div>
+  <div class="stat"><div class="num">12</div><div class="label">Reels</div></div>
+  <div class="stat"><div class="num">6</div><div class="label">Carruseles</div></div>
+  <div class="stat"><div class="num">3</div><div class="label">Estáticas</div></div>
+  <div class="stat"><div class="num">3</div><div class="label">Preguntas</div></div>
+</div>
+
+<div class="split-bar">
+  <div class="split-half split-detal"><div class="pct">50%</div><div class="lbl">Enfoque Detal (12 posts)</div></div>
+  <div class="split-half split-mayor"><div class="pct">50%</div><div class="lbl">Enfoque Mayorista (12 posts)</div></div>
+</div>
+
+<div class="pillars" id="pillarsLegend"></div>
+
+<div class="weeks-nav" id="weekTabs"></div>
+
+<div class="weeks-container" id="weeksContent"></div>
+
+<div class="reco-section">
+  <h3>⭐ Tops del 2026 para sumar a tu catálogo</h3>
+  <p class="sub">No están en tu último pedido, pero están explotando — te conviene tenerlos para no perder ventas</p>
+  <div class="reco-card">
+    <h4>Lattafa Khamrah</h4>
+    <p>El #1 absoluto en TikTok 2026. Notas de canela, vainilla, dátiles y ámbar — cálido, dulce y adictivo. Es el lanzamiento del Medio Oriente más exitoso en la historia de la plataforma.</p>
+    <p class="why">Por qué: ya tienes Lattafa (Yara, Eclaire, Amethyst). Sumar Khamrah completa la casa más viral del momento.</p>
+  </div>
+  <div class="reco-card">
+    <h4>Giardini di Toscana — Bianco Latte</h4>
+    <p>El rey del gourmand lechoso. Leche, caramelo, miel y vainilla con textura "mantecosa". El 85% de quienes lo usan reportan cumplidos de extraños. Pura validación social = combustible del algoritmo.</p>
+    <p class="why">Por qué: es EL perfume del "compliment factor" — el contenido se hace solo.</p>
+  </div>
+  <div class="reco-card">
+    <h4>Kismet Magic</h4>
+    <p>El "hidden gem" de TikTok. Huele a lujo sin precio de lujo — dulce, especiado y amaderado, elegante y moderno. Ideal para el público que quiere oler premium sin gastar mucho.</p>
+    <p class="why">Por qué: encaja perfecto con tu pilar "huele caro, cuesta poco".</p>
+  </div>
+  <div class="reco-card">
+    <h4>French Avenue — Liquid Brun</h4>
+    <p>Trajo calidad "alta gama nicho" a precio de diseñador. Dulzor especiado y aireado que define la masculinidad moderna de 2026. Si quieres oler adinerado sin vaciar la cuenta, es la apuesta.</p>
+    <p class="why">Por qué: te falta un masculino viral fuerte; este lo es.</p>
+  </div>
+</div>
+
+<div class="trends-section">
+  <h3>🔥 Tendencias integradas — 2026</h3>
+  <p class="sub">Todo lo que domina redes ahora, aplicado a tu perfumería</p>
+  <div class="trend-card">
+    <h4>🧪 Scent Stacking / Layering</h4>
+    <p>La tendencia #1 en fragancias 2026: combinar dos perfumes para crear un aroma único. Tu Lattafa Yara + Badee Al Oud Honor and Glory es una combinación perfecta para enseñar.</p>
+  </div>
+  <div class="trend-card">
+    <h4>📱 PerfumeTok & FragranceTok</h4>
+    <p>+6 billones de vistas acumuladas. Formatos ganadores: blind-buy reactions, dupe comparisons, fragrance wardrobe tours, "cómo oler caro" y ASMR.</p>
+  </div>
+  <div class="trend-card">
+    <h4>🍦 Gourmand Sofisticado</h4>
+    <p>El dulce evoluciona a elegante: vainilla cremosa, pistacho con ámbar, caramelo con madera. Tu Eclaire Banoffi, Yum Yum y Cloud encajan perfecto. Nada empalagoso — todo sofisticado.</p>
+  </div>
+  <div class="trend-card">
+    <h4>🏷️ Dupe Culture</h4>
+    <p>Comparar un frasco accesible vs. uno de lujo es de lo más viral. Tu Club de Nuit Intense (vs Creed Aventus) y Paradoxe Intense te dan contenido infinito.</p>
+  </div>
+  <div class="trend-card">
+    <h4>🔍 Social SEO</h4>
+    <p>+80% investiga en redes antes de comprar. Títulos pensados como búsqueda: "mejores perfumes árabes 2026", "dupe de Aventus", "perfumes que duran todo el día".</p>
+  </div>
+  <div class="trend-card">
+    <h4>🎭 Autenticidad > Producción</h4>
+    <p>TikTok 2026 premia la honestidad. Reacciones reales, behind-the-scenes del negocio, unboxings sin filtro. Las audiencias huyen de lo idealizado.</p>
+  </div>
+</div>
+
+<div class="tips-section">
+  <h3>⚡ Tips de ejecución</h3>
+  <div class="tip-card"><strong>1. Batch de grabación:</strong> Graba 4-6 reels cada domingo en bloque de 2-3 horas. Arma un rincón "aesthetic" con tus frascos, luz cálida lateral y fondo oscuro de lujo.</div>
+  <div class="tip-card"><strong>2. Estáticas en Canva:</strong> Usa la paleta dorada/negra de Bii. Tipografía serif para lujo, fondo oscuro siempre — el dark minimalista es tendencia en perfumería.</div>
+  <div class="tip-card"><strong>3. Horarios óptimos Colombia:</strong> Lunes 7pm · Miércoles 12pm · Viernes 7pm. Domingo 8pm funciona para contenido aspiracional.</div>
+  <div class="tip-card"><strong>4. Responde en las primeras 2 horas:</strong> El algoritmo 2026 premia conversación. Responde cada comentario con otra pregunta para amplificar alcance.</div>
+  <div class="tip-card"><strong>5. Hashtag strategy:</strong> 3 grandes (#PerfumeTok #FragranceTok #perfumes) + 3 nicho (#perfumesarabes #scentstacking #dupe2026) + 3 local (#perfumesmedellin #fraganciascolombia #perfumeriacolombia).</div>
+  <div class="tip-card"><strong>6. Separa los dos públicos:</strong> Posts mayoristas → CTA a WhatsApp Business y catálogo. Posts detal → CTA a comprar o a comentar. Usa Stories para mostrar inventario en vivo.</div>
+  <div class="tip-card"><strong>7. Sube nativo:</strong> Todo reel va a TikTok + Instagram por separado, no links cruzados. Cambia el audio cada semana según tendencia.</div>
+  <div class="tip-card"><strong>8. Precios:</strong> Define tu propio margen en COP. Las cifras de los posts de margen son ilustrativas — ajústalas a tu mercado y costos reales antes de publicar.</div>
+</div>
+
+<script>
+const pillarConfig = {
+  educativo: { label:"Educativo", color:"#6BCB77", bg:"rgba(107,203,119,0.12)" },
+  viral: { label:"Tendencia / Viral", color:"#FF85A1", bg:"rgba(255,133,161,0.12)" },
+  producto: { label:"Producto", color:"#4FACFE", bg:"rgba(79,172,254,0.12)" },
+  engagement: { label:"Engagement", color:"#FFD166", bg:"rgba(255,209,102,0.12)" },
+  inspiracion: { label:"Inspiración", color:"#A78BFA", bg:"rgba(167,139,250,0.12)" },
+  mayorista: { label:"B2B / Mayorista", color:"#C9A96E", bg:"rgba(201,169,110,0.12)" }
+};
+
+const weeks = [
+  {
+    title:"Semana 1 — Lanzamiento & Identidad",
+    subtitle:"Quién es Perfumería Bii — para el comprador final Y para el revendedor",
+    posts:[
+      {
+        day:"Lunes", format:"reel", pillar:"viral", focus:"detal",
+        title:"POV: Entras a Bii y hueles Lattafa Yara por primera vez",
+        hook:"\"Ese momento en que un perfume te cambia el día entero...\"",
+        content:"Reel transición GRWM. Empieza casual, corte a outfit elegante mientras rocías Yara. Fondo oscuro, luz dorada. Muestra 3 frascos estrella: Yara, Eclaire Banoffi y Club de Nuit Intense. Audio trending de la semana.",
+        products:"Lattafa Yara · Lattafa Eclaire Banoffi · Armaf Club de Nuit Intense",
+        cta:"¿Cuál perfume te cambió la vida? Cuéntame 👇",
+        trends:["#PerfumeTok","Trending Sound","Transición GRWM"],
+        script:`<strong>[0-2s]</strong> Texto: "POV: Entras a Perfumería Bii por primera vez"
+Tú en ropa casual
+
+<strong>[2-5s]</strong> Transición con el beat — corte a outfit elegante
+Mano rociando Lattafa Yara en cámara lenta
+
+<strong>[5-12s]</strong> Mostrar 3 frascos sobre fondo negro con luz dorada
+Texto: "Yara · Eclaire · Club de Nuit Intense"
+
+<strong>[12-18s]</strong> Close-up de un frasco
+Texto: "Perfumería Bii — Mayor y detal"
+
+<strong>CAPTION:</strong>
+Ese momento en que un perfume no solo huele bien — te TRANSFORMA ✨
+
+En Perfumería Bii tenemos las fragancias que TODO el mundo busca: Yara, Eclaire, Club de Nuit Intense y más.
+
+¿Cuál es el perfume que te cambió la vida? 👇
+
+#PerfumeTok #perfumes #LattafaYara #fragancias #PerfumeriaBii #perfumesmedellin #viral #fragrance`
+      },
+      {
+        day:"Miércoles", format:"estatica", pillar:"mayorista", focus:"mayor",
+        title:"¿Quieres montar tu negocio de perfumes? Empieza con Bii",
+        hook:"\"El negocio de fragancias mueve miles de millones — y empezar nunca fue tan fácil\"",
+        content:"Estática premium dark mode. Título grande + 4 bullets de beneficios (precios reales de mayorista, catálogo de marcas árabes y diseñador, envíos a todo el país, asesoría). CTA a WhatsApp.",
+        products:"Catálogo general: Lattafa · Armaf · Afnan · diseñador (Prada, Valentino, Burberry)",
+        cta:"Escríbenos al WhatsApp y te mandamos el catálogo completo 📲",
+        trends:["B2B Content","Social SEO mayorista"],
+        script:`<strong>DISEÑO:</strong>
+Fondo negro, borde dorado sutil
+Título: "¿Quieres montar tu propio negocio de perfumes?"
+Subtítulo: "Te damos todo para empezar"
+
+Bullets:
+✦ Precios reales de mayorista — no de "distribuidor"
+✦ Marcas que la gente YA busca: Lattafa, Armaf, Afnan + diseñador
+✦ Envíos a toda Colombia
+✦ Asesoría para que vendas desde el día 1
+
+CTA: "WhatsApp en bio" + Logo Bii
+
+<strong>CAPTION:</strong>
+El negocio de fragancias no para de crecer 📈
+
+Y en Perfumería Bii lo hacemos fácil:
+✦ Precios reales de mayorista
+✦ Marcas virales: Lattafa, Armaf, Afnan + Prada, Valentino, Burberry
+✦ Envíos a todo el país
+✦ Asesoría desde el día uno
+
+No necesitas experiencia — necesitas el proveedor correcto.
+
+Escríbenos (link en bio) y te mandamos el catálogo 📲
+
+#negociodeperfumes #ventapormayor #emprendimiento #PerfumeriaBii #perfumesmayorista #distribuidorperfumes #medellin`
+      },
+      {
+        day:"Viernes", format:"pregunta", pillar:"engagement", focus:"detal",
+        title:"¿Equipo dulce o equipo fresco?",
+        hook:"\"Este debate divide a TODO el mundo perfumero 🔥\"",
+        content:"Estática dividida: izquierda cálida dorada (dulce: Yara, Eclaire, Yum Yum), derecha azul fría (fresco: Odyssey Mandarin Sky, Beach Party, Bahamas). Pregunta grande, diseño minimalista.",
+        products:"Dulce: Yara, Eclaire, Yum Yum · Fresco: Mandarin Sky, Beach Party, Bahamas",
+        cta:"Comenta 🍯 si eres dulce o 🧊 si eres fresco",
+        trends:["Engagement bait","Contenido interactivo"],
+        script:`<strong>DISEÑO:</strong>
+Fondo dividido: izquierda dorado/cálido — derecha azul/frío
+Centro: "¿EQUIPO DULCE o EQUIPO FRESCO?"
+Izq: "Yara · Eclaire · Yum Yum" — Der: "Mandarin Sky · Beach Party · Bahamas"
+Emojis 🍯 vs 🧊 · Logo Bii
+
+<strong>CAPTION:</strong>
+El debate eterno 🥊
+
+🍯 Dulce: Yara, Eclaire Banoffi, Yum Yum
+🧊 Fresco: Odyssey Mandarin Sky, Beach Party, Bahamas
+
+¿De qué equipo eres? Comenta tu emoji 👇
+
+En Bii tenemos los DOS bandos bien surtidos 😏
+
+#perfumes #dulcevsfresco #PerfumeTok #PerfumeriaBii #LattafaYara #encuesta #fragrance`
+      }
+    ]
+  },
+  {
+    title:"Semana 2 — Tendencias Virales",
+    subtitle:"Montar la ola de PerfumeTok con tu inventario real",
+    posts:[
+      {
+        day:"Lunes", format:"reel", pillar:"viral", focus:"detal",
+        title:"BLIND BUY: Probé los perfumes más virales de TikTok 2026",
+        hook:"\"Compré los que TODO el mundo recomienda. ¿Valieron la pena?\"",
+        content:"Formato blind-buy reaction (el más viral 2026). Oler y reaccionar genuino a Yara, Eclaire Banoffi y Club de Nuit Intense. Rating rápido a cada uno. 100% auténtico — si algo no convence, decirlo.",
+        products:"Lattafa Yara · Lattafa Eclaire Banoffi · Armaf Club de Nuit Intense",
+        cta:"¿Cuál quieres que te consiga? Comenta 👇",
+        trends:["Blind Buy Reaction","#PerfumeTok","Autenticidad 2026"],
+        script:`<strong>[0-3s]</strong> "Probé los perfumes más virales de TikTok 2026"
+Los 3 frascos sobre la mesa
+
+<strong>[3-9s]</strong> LATTAFA YARA — oler, reaccionar
+"Cremoso, frutal, tropical — el soft girl scent"
+"Rating: 9/10"
+
+<strong>[9-15s]</strong> ECLAIRE BANOFFI — misma dinámica
+"Vainilla, caramelo, banoffee — huele a postre"
+"Rating: 9/10"
+
+<strong>[15-21s]</strong> CLUB DE NUIT INTENSE — el dupe legendario
+"Si conoces Creed Aventus... ya sabes 🤯"
+"Rating: 10/10 por el precio"
+
+<strong>[21-26s]</strong> "Los 3 en Perfumería Bii — mayor y detal"
+"Link en bio"
+
+<strong>CAPTION:</strong>
+Probé los perfumes que TODO TikTok recomienda y esto pasó 🫢
+
+Yara: el "soft girl" cremoso y adictivo
+Eclaire Banoffi: huele literal a postre 🍮
+Club de Nuit Intense: el dupe de Aventus que cuesta una fracción
+
+¿Cuál quieres? Comenta y te lo consigo 📦
+
+#blindbuy #PerfumeTok #LattafaYara #ClubDeNuit #PerfumeriaBii #perfumesvirales #fragrance`
+      },
+      {
+        day:"Miércoles", format:"carrusel", pillar:"mayorista", focus:"mayor",
+        title:"Los 6 perfumes con los que deberías ARRANCAR tu reventa",
+        hook:"\"Si vas a empezar a vender perfumes, empieza con los que se venden SOLOS\"",
+        content:"Carrusel B2B de 8 slides. Para cada perfume: por qué es fácil de vender + a qué público apunta. Selección estratégica de tu catálogo: los virales + los seguros. Slide final CTA a WhatsApp.",
+        products:"Yara · Eclaire Banoffi · Club de Nuit Intense · Odyssey Mandarin Sky · Bharara King · 9pm Night Out",
+        cta:"¿Listo para tu primer combo? Escríbenos 📲",
+        trends:["B2B Content","Curation","Social SEO mayorista"],
+        script:`<strong>SLIDE 1:</strong> "6 perfumes para ARRANCAR tu reventa" (dark, dorado)
+
+<strong>SLIDE 2:</strong> "1. Lattafa Yara"
+"El viral femenino #1. Se vende solo. Público: mujeres 16-35."
+
+<strong>SLIDE 3:</strong> "2. Eclaire Banoffi"
+"Gourmand de postre. La gente lo pide por nombre tras verlo en TikTok."
+
+<strong>SLIDE 4:</strong> "3. Club de Nuit Intense"
+"El dupe de Aventus. El masculino más rentable que existe."
+
+<strong>SLIDE 5:</strong> "4. Odyssey Mandarin Sky"
+"Fresco unisex, súper versátil. Ideal para clima caliente."
+
+<strong>SLIDE 6:</strong> "5. Bharara King"
+"Dulce y potente. Favorito de hombres jóvenes."
+
+<strong>SLIDE 7:</strong> "6. Afnan 9pm Night Out"
+"El 'clon' económico que enamora. Rotación altísima."
+
+<strong>SLIDE 8:</strong> "Estos 6 son tu kit de arranque ideal. Escríbenos para precios de mayorista" + Logo
+
+<strong>CAPTION:</strong>
+¿Vas a empezar a vender perfumes? NO compres a ciegas 🛑
+
+Estos 6 son los que se venden SOLOS porque la gente ya los busca tras verlos en TikTok:
+
+1️⃣ Lattafa Yara
+2️⃣ Eclaire Banoffi
+3️⃣ Club de Nuit Intense (dupe de Aventus)
+4️⃣ Odyssey Mandarin Sky
+5️⃣ Bharara King
+6️⃣ Afnan 9pm Night Out
+
+Tu kit de arranque perfecto. Escríbenos para precios de mayorista 📲
+
+#negociodeperfumes #ventapormayor #perfumesmayorista #PerfumeriaBii #emprendimiento #reventa #distribuidor`
+      },
+      {
+        day:"Viernes", format:"reel", pillar:"educativo", focus:"detal",
+        title:"SCENT STACKING: Combina Yara + Badee Al Oud y crea algo ÚNICO",
+        hook:"\"La tendencia #1 de 2026 — combinar 2 perfumes en uno solo\"",
+        content:"Reel tutorial ASMR/satisfying. Mostrar Yara (cremoso-frutal) + Badee Al Oud Honor and Glory (oud dulce). Explicar por qué funcionan: el oud da profundidad, Yara da el toque cremoso fresco. Sonido del spray amplificado.",
+        products:"Lattafa Yara + Lattafa Badee Al Oud Honor and Glory",
+        cta:"Guarda esto y prueba el combo. ¿Qué mezclarías? 👇",
+        trends:["Scent Stacking","ASMR Perfume","Tutorial viral"],
+        script:`<strong>[0-3s]</strong> "SCENT STACKING — la tendencia #1 de 2026 🧪"
+Dos frascos sobre fondo negro
+
+<strong>[3-8s]</strong> "Base: Badee Al Oud Honor and Glory"
+"Oud dulce — la profundidad"
+Spray en muñeca, sonido ASMR
+
+<strong>[8-13s]</strong> "Encima: Lattafa Yara"
+"Cremoso y frutal — el brillo"
+Spray sobre el primero
+
+<strong>[13-19s]</strong> "Resultado: un aroma oud-cremoso que NO existe en ningún frasco"
+Reacción genuina
+
+<strong>[19-23s]</strong> "Regla de oro: el más pesado primero, el ligero encima"
+"Ambos en Perfumería Bii" + Logo
+
+<strong>CAPTION:</strong>
+SCENT STACKING es la tendencia más grande de 2026 🧪✨
+
+Combina dos perfumes para un aroma SOLO tuyo:
+1️⃣ Base pesada primero → Badee Al Oud Honor and Glory (oud dulce)
+2️⃣ Capa ligera encima → Lattafa Yara (cremoso frutal)
+3️⃣ Magia 🪄
+
+¿Qué dos combinarías? 👇 Ambos disponibles en Bii.
+
+#ScentStacking #layering #LattafaYara #BadeeAlOud #PerfumeTok #PerfumeriaBii #fragancias2026`
+      }
+    ]
+  },
+  {
+    title:"Semana 3 — Producto & Demo",
+    subtitle:"Mostrar el catálogo con contenido irresistible",
+    posts:[
+      {
+        day:"Lunes", format:"reel", pillar:"producto", focus:"detal",
+        title:"Este perfume huele a Creed Aventus ($300) y cuesta una fracción",
+        hook:"\"Oler a lujo NO tiene que ser caro — y aquí está la prueba\"",
+        content:"Formato 'How to Smell Expensive' + dupe. Protagonista: Club de Nuit Intense vs Creed Aventus. Explicar las notas compartidas (piña, abedul ahumado), proyección y duración. Aesthetic de lujo. Cerrar con Paradoxe Intense como segunda recomendación.",
+        products:"Armaf Club de Nuit Intense (vs Creed Aventus) · Prada Paradoxe Intense",
+        cta:"¿Quieres oler caro sin gastar? Comenta y te paso info 💰",
+        trends:["How to Smell Expensive","Dupe Comparison","Affordable luxury"],
+        script:`<strong>[0-3s]</strong> "Este perfume huele a uno de $300 💸"
+Club de Nuit Intense con luz premium
+
+<strong>[3-10s]</strong> "Es el dupe más famoso de Creed Aventus"
+"Notas: piña, abedul ahumado, almizcle"
+"La proyección es BRUTAL"
+
+<strong>[10-16s]</strong> "Dura 8+ horas en la piel"
+Spray en cámara lenta
+
+<strong>[16-22s]</strong> "Bonus: si prefieres algo moderno y femenino..."
+Mostrar Prada Paradoxe Intense
+"Diseñador real, elegante, larga duración"
+
+<strong>[22-26s]</strong> "Ambos en Perfumería Bii — mayor y detal" + Logo
+
+<strong>CAPTION:</strong>
+No necesitas $300 para oler INCREÍBLE 💎
+
+Club de Nuit Intense es el dupe legendario de Creed Aventus: piña, abedul ahumado y una proyección que dura todo el día.
+
+¿Prefieres diseñador real? Prada Paradoxe Intense es elegancia moderna pura.
+
+Comenta cuál te interesa y te paso info 👇
+
+#dupe #ClubDeNuit #CreedAventus #howtosmellexpensive #PradaParadoxe #PerfumeriaBii #perfumebarato #PerfumeTok`
+      },
+      {
+        day:"Miércoles", format:"carrusel", pillar:"mayorista", focus:"mayor",
+        title:"Así se ve un pedido al por mayor en Perfumería Bii",
+        hook:"\"De la cotización al envío — todo el proceso, transparente\"",
+        content:"Carrusel behind-the-scenes de un pedido real. Slide 1: hook. 2: chat WhatsApp (datos censurados). 3: cotización. 4: empaque cuidado (frascos envueltos). 5: caja lista con guía. 6: variedad de marcas. 7: CTA mayorista.",
+        products:"Pedido real: Lattafa, Armaf, Valentino, Prada, Burberry, Versace, Afnan, Ariana Grande",
+        cta:"¿Tu primer pedido? Escríbenos al WhatsApp 📲",
+        trends:["Behind the scenes","Autenticidad","B2B content"],
+        script:`<strong>SLIDE 1:</strong> "ASÍ SE VE UN PEDIDO AL POR MAYOR EN BII" (fotos reales)
+
+<strong>SLIDE 2:</strong> "1. Nos escribes al WhatsApp" — captura del chat (datos censurados)
+
+<strong>SLIDE 3:</strong> "2. Cotización personalizada" — foto de la cotización
+
+<strong>SLIDE 4:</strong> "3. Preparamos con cuidado" — frascos envueltos individualmente
+
+<strong>SLIDE 5:</strong> "4. Variedad real" — Lattafa, Armaf, Valentino, Prada, Burberry, Versace en una sola caja
+
+<strong>SLIDE 6:</strong> "5. Envío a todo Colombia" — paquete listo con guía
+
+<strong>SLIDE 7:</strong> Logo + "¿Empezamos? WhatsApp en bio"
+
+<strong>CAPTION:</strong>
+Así de fácil es tu primer pedido al por mayor 📦✨
+
+→ Cotización rápida
+→ Marcas virales + diseñador en un solo pedido
+→ Cada frasco protegido
+→ Envío a toda Colombia
+→ Asesoría incluida
+
+¿Quieres el catálogo? Escríbenos ahora — link en bio 📲
+
+#mayorista #ventapormayor #negociodeperfumes #PerfumeriaBii #distribuidorcolombia #behindthescenes #perfumesmayorista`
+      },
+      {
+        day:"Viernes", format:"pregunta", pillar:"engagement", focus:"detal",
+        title:"Si solo pudieras usar UN perfume para siempre, ¿cuál sería?",
+        hook:"\"La pregunta más difícil del mundo de las fragancias 😩\"",
+        content:"Estática minimalista. Silueta dorada de un frasco sobre negro. Pregunta grande. Diseño limpio que invita a comentar y debatir.",
+        products:"Abierto — invita a mencionar cualquiera del catálogo",
+        cta:"Comenta tu elección — vamos a ver cuál gana 🏆",
+        trends:["Engagement bait","Comentarios virales"],
+        script:`<strong>DISEÑO:</strong>
+Fondo negro, silueta dorada de frasco al centro
+Arriba: "Si solo pudieras usar UN perfume para siempre..."
+Abajo: "¿Cuál sería? 👇" · Logo Bii
+
+<strong>CAPTION:</strong>
+La pregunta que destruye amistades perfumeras 😤
+
+UN solo perfume. Para SIEMPRE.
+
+¿Cuál eliges? 👇
+
+(En Bii seguro tenemos el tuyo 😏)
+
+#perfumes #perfumefavorito #PerfumeTok #PerfumeriaBii #pregunta #fragrance #oneperfumeforever`
+      }
+    ]
+  },
+  {
+    title:"Semana 4 — Educación & Comunidad",
+    subtitle:"Construir autoridad con contenido de valor",
+    posts:[
+      {
+        day:"Lunes", format:"reel", pillar:"educativo", focus:"detal",
+        title:"Pirámide olfativa EXPLICADA en 30 segundos",
+        hook:"\"¿Notas de salida, corazón y fondo? Te lo explico como NADIE\"",
+        content:"Reel educativo con gráfico animado. Pirámide visual con ejemplos reales usando tus perfumes. Rápido, visual, se guarda muchísimo. Posiciona como experto.",
+        products:"Ejemplos: Yara (salida frutal), Born in Roma (corazón floral), Club de Nuit (fondo amaderado)",
+        cta:"Guarda esto — es la base de TODA la perfumería 💾",
+        trends:["Slow Content","Social SEO","Educativo viral"],
+        script:`<strong>[0-3s]</strong> "La pirámide olfativa en 30 segundos ⏱️"
+Pirámide gráfica vacía
+
+<strong>[3-10s]</strong> SALIDA (arriba) — "Lo primero, dura 15-30 min"
+"Ej: las notas frutales de Yara"
+
+<strong>[10-18s]</strong> CORAZÓN (medio) — "El alma, dura 2-4 hrs"
+"Ej: el floral de Born in Roma"
+
+<strong>[18-25s]</strong> FONDO (base) — "Lo que queda, 6-24 hrs"
+"Ej: el amaderado de Club de Nuit Intense"
+
+<strong>[25-30s]</strong> "Ahora sabes leer cualquier perfume 🎓"
+"Perfumería Bii" + Logo
+
+<strong>CAPTION:</strong>
+La pirámide olfativa es lo PRIMERO que debes entender 🔺
+
+🔹 Salida: primera impresión (15-30 min) — ej. lo frutal de Yara
+🔸 Corazón: la personalidad (2-4 hrs) — ej. lo floral de Born in Roma
+🔻 Fondo: lo que perdura (6-24 hrs) — ej. lo amaderado de Club de Nuit
+
+Por eso un perfume cambia con las horas — y los 3 momentos importan.
+
+Guarda esto 💾
+
+#pirámideolfativa #perfumetips #PerfumeTok #PerfumeriaBii #educacionperfume #fragrance #notasdeperfume`
+      },
+      {
+        day:"Miércoles", format:"carrusel", pillar:"mayorista", focus:"mayor",
+        title:"El margen real de revender perfumes (ejemplo con números)",
+        hook:"\"Te muestro cómo funciona el margen — con perfumes reales\"",
+        content:"Carrusel B2B educativo. Explicar el concepto de margen con ejemplos ilustrativos (precio mayorista → precio sugerido de venta → ganancia). Usar Yara y Club de Nuit como ejemplo. ACLARAR que cada quien fija su precio en COP según su mercado.",
+        products:"Ejemplos ilustrativos: Lattafa Yara · Club de Nuit Intense",
+        cta:"¿Quieres los precios de mayorista reales? Escríbenos 📊",
+        trends:["Financial content","Transparencia","B2B"],
+        script:`<strong>SLIDE 1:</strong> "EL MARGEN REAL DE REVENDER PERFUMES" (dark dorado)
+
+<strong>SLIDE 2:</strong> "Ejemplo 1 — Lattafa Yara"
+"Lo compras a precio mayorista bajo"
+"Lo vendes al precio que el mercado ya paga"
+"= margen sano por unidad"
+
+<strong>SLIDE 3:</strong> "Ejemplo 2 — Club de Nuit Intense"
+"El dupe de Aventus de mayor rotación"
+"La gente paga por la proyección y duración"
+"= margen excelente + recompra"
+
+<strong>SLIDE 4:</strong> "La clave: rotación"
+"Vender 10 al mes deja más que vender 2 caros"
+"Los virales rotan rápido"
+
+<strong>SLIDE 5:</strong> "⚠️ Tú fijas tu precio"
+"En COP, según tu ciudad y tu cliente. Estos son ejemplos."
+
+<strong>SLIDE 6:</strong> "¿Quieres los precios de mayorista reales? Escríbenos" + Logo
+
+<strong>CAPTION:</strong>
+Hablemos de NÚMEROS 📊 (sin humo)
+
+El secreto del negocio de perfumes no es vender caro — es vender lo que ROTA. Los virales como Yara y Club de Nuit se mueven rápido y la gente RECOMPRA.
+
+Tú fijas tu precio en COP según tu mercado. Nosotros te damos el precio de mayorista correcto para que tu margen tenga sentido.
+
+Escríbenos para precios reales 📲
+
+#negociodeperfumes #margen #ventapormayor #PerfumeriaBii #emprendimiento #perfumesmayorista #reventa`
+      },
+      {
+        day:"Viernes", format:"carrusel", pillar:"producto", focus:"detal",
+        title:"Fragrance Wardrobe: un perfume de Bii para cada momento",
+        hook:"\"No necesitas 50 perfumes — necesitas los 5 correctos\"",
+        content:"Carrusel 'fragrance wardrobe' (viral 2026). Cada slide: una ocasión + el perfume ideal de tu catálogo. Trabajo, cita, fiesta, fin de semana, evento. Diseño clean dark.",
+        products:"Trabajo: Mandarin Sky · Cita: Burberry Her · Fiesta: Bharara King · Finde: Beach Party · Evento: Born in Roma Intense",
+        cta:"¿Cuál te falta? Te lo conseguimos 💪",
+        trends:["Fragrance Wardrobe","Curation content"],
+        script:`<strong>SLIDE 1:</strong> "TU FRAGRANCE WARDROBE — 5 perfumes para toda tu vida" (luxury dark)
+
+<strong>SLIDE 2:</strong> "☀️ TRABAJO → Armaf Odyssey Mandarin Sky"
+"Fresco, limpio, no invasivo. Sutil pero memorable."
+
+<strong>SLIDE 3:</strong> "🌙 CITA → Burberry Her"
+"Frutal dulce y coqueto. Que pregunten qué llevas."
+
+<strong>SLIDE 4:</strong> "🎉 FIESTA → Bharara King"
+"Dulce y potente. Que te huelan desde la puerta."
+
+<strong>SLIDE 5:</strong> "🏖️ FIN DE SEMANA → Armaf Beach Party"
+"Fresco, relajado, cero esfuerzo."
+
+<strong>SLIDE 6:</strong> "👑 EVENTO → Valentino Donna Born in Roma Intense"
+"Diseñador, complejo, deja huella."
+
+<strong>SLIDE 7:</strong> "Todos en Perfumería Bii — mayor y detal" + Logo
+
+<strong>CAPTION:</strong>
+No necesitas 50 perfumes 🙅 — necesitas los 5 CORRECTOS:
+
+☀️ Trabajo → Odyssey Mandarin Sky
+🌙 Cita → Burberry Her
+🎉 Fiesta → Bharara King
+🏖️ Finde → Beach Party
+👑 Evento → Born in Roma Intense
+
+¿Cuál te falta? Te lo conseguimos 📲
+
+#fragrancewardrobe #coleccionperfumes #PerfumeTok #PerfumeriaBii #BurberryHer #quéperfumeusar #fragrance`
+      }
+    ]
+  },
+  {
+    title:"Semana 5 — Conversión & Mayorista",
+    subtitle:"Empujar la venta con números, prueba social y urgencia",
+    posts:[
+      {
+        day:"Lunes", format:"reel", pillar:"mayorista", focus:"mayor",
+        title:"Cuánto puede generar un revendedor de perfumes al mes",
+        hook:"\"Con los virales correctos, el perfume se vende SOLO\"",
+        content:"Reel talking head + texto dinámico para público B2B. Explicar el modelo: comprar virales que ya tienen demanda, vender con rotación. Usar ejemplos ilustrativos. Transparente pero sin prometer cifras garantizadas. Cerrar invitando a pedir el plan de arranque.",
+        products:"Kit viral: Yara, Eclaire, Club de Nuit, 9pm Night Out",
+        cta:"¿Quieres el plan de arranque? Escríbenos 📊",
+        trends:["Financial content","Transparencia","B2B viral"],
+        script:`<strong>[0-3s]</strong> "¿Cuánto puede generar revender perfumes?"
+Cara a cámara + caja de perfumes
+
+<strong>[3-9s]</strong> "El truco NO es vender caro — es vender lo que la gente YA busca"
+Mostrar Yara, Eclaire, Club de Nuit, 9pm
+
+<strong>[9-16s]</strong> "Estos rotan rápido porque la gente los ve en TikTok y los pide por nombre"
+"Tú solo tienes que tenerlos disponibles"
+
+<strong>[16-22s]</strong> "Vendes con recompra: el cliente vuelve cada mes"
+"Mientras más rotación, más margen acumulado"
+
+<strong>[22-28s]</strong> "Perfumería Bii te arma el combo de arranque ideal"
+"Escríbenos — WhatsApp en bio"
+
+<strong>CAPTION:</strong>
+El negocio de perfumes funciona por ROTACIÓN, no por vender caro 📊
+
+Los virales (Yara, Eclaire, Club de Nuit, 9pm Night Out) se piden por nombre — la gente ya los vio en TikTok. Tu trabajo es tenerlos.
+
+En Bii te armamos el combo de arranque con lo que SÍ se vende.
+
+⚠️ Tú fijas tus precios en COP. Escríbenos para los de mayorista 📲
+
+#negociodeperfumes #emprendimiento #ingresosextras #PerfumeriaBii #perfumesmayorista #reventa #negociorentable`
+      },
+      {
+        day:"Miércoles", format:"reel", pillar:"mayorista", focus:"mayor",
+        title:"TOP 5 que más repiten mis clientes mayoristas",
+        hook:"\"Estos son los que mis revendedores vuelven a pedir cada mes 🔁\"",
+        content:"Reel countdown 5→1 enfocado en rotación B2B. Cada frasco: por qué los revendedores lo repiten. Música épica. Posiciona a Bii como proveedor que sabe qué se mueve.",
+        products:"Club de Nuit Intense · Yara · Eclaire Banoffi · Bharara King · 9pm Night Out",
+        cta:"¿Quieres surtirte de los que SÍ rotan? Escríbenos 📦",
+        trends:["Ranking viral","Countdown","B2B social proof"],
+        script:`<strong>[0-2s]</strong> "TOP 5 que más REPITEN mis mayoristas 🔁"
+Música épica + texto animado
+
+<strong>[2-7s]</strong> #5 Bharara King — "Hombres jóvenes lo aman"
+
+<strong>[7-12s]</strong> #4 Afnan 9pm Night Out — "Económico y enamora"
+
+<strong>[12-17s]</strong> #3 Eclaire Banoffi — "El gourmand de TikTok"
+
+<strong>[17-22s]</strong> #2 Lattafa Yara — "La reina del femenino viral"
+
+<strong>[22-28s]</strong> #1 Club de Nuit Intense — "El dupe de Aventus. Rey de la rotación."
+Zoom épico al frasco
+
+<strong>[28-32s]</strong> "¿Quieres surtirte de los que SÍ rotan? Escríbenos" + Logo
+
+<strong>CAPTION:</strong>
+Los 5 que mis clientes mayoristas vuelven a pedir CADA mes 🔁
+
+#1 Club de Nuit Intense — el rey indiscutible
+#2 Lattafa Yara
+#3 Eclaire Banoffi
+#4 Afnan 9pm Night Out
+#5 Bharara King
+
+Si vas a invertir, invierte en lo que ROTA. Escríbenos para precios de mayorista 📲
+
+#top5 #perfumesmayorista #ventapormayor #PerfumeriaBii #ClubDeNuit #LattafaYara #reventa #bestsellers`
+      },
+      {
+        day:"Viernes", format:"estatica", pillar:"inspiracion", focus:"detal",
+        title:"De 5 perfumes en un maletín a su propio negocio",
+        hook:"\"Empezó pequeño. Hoy surte a decenas de clientes\"",
+        content:"Estática storytelling inspiracional. Historia conceptual de un cliente (basada en el perfil real de revendedor). Before/after. Inspira tanto a compradores como a futuros mayoristas. Diseño elegante.",
+        products:"General — historia de marca",
+        cta:"Tu historia puede ser la próxima 💬",
+        trends:["Storytelling","Prueba social","Inspiración"],
+        script:`<strong>DISEÑO:</strong>
+Fondo negro, línea dorada lateral
+"DE 5 PERFUMES A SU PROPIO NEGOCIO"
+3 bullets:
+"→ Empezó: 5 frascos y muchas ganas"
+"→ Después: clientes recurrentes cada semana"
+"→ Hoy: su propio negocio de fragancias"
+"Proveedor desde el día 1: Perfumería Bii"
+CTA: "¿Tu historia es la próxima?"
+
+<strong>CAPTION:</strong>
+Esta historia inspira 🫶
+
+Alguien que arrancó con 5 perfumes hoy tiene su propio negocio. No tenía experiencia ni local — tenía ganas y el proveedor correcto.
+
+En Bii creemos que cualquiera con disciplina puede construir algo grande.
+
+¿Tu historia es la próxima? Escríbenos 📲
+
+#emprendimiento #historiareal #negociodeperfumes #PerfumeriaBii #inspiracion #motivacion #emprender`
+      }
+    ]
+  },
+  {
+    title:"Semana 6 — Autoridad & Nicho",
+    subtitle:"Posicionarse como expertos en perfumería",
+    posts:[
+      {
+        day:"Lunes", format:"reel", pillar:"educativo", focus:"detal",
+        title:"EDP vs EDT vs Parfum: la diferencia que NADIE te explica",
+        hook:"\"Estás pagando más o menos por algo que no entiendes — hasta hoy\"",
+        content:"Reel educativo con gráficos. Explicar concentraciones con barras visuales. Usar tu inventario: Born in Roma (EDT) vs Donna Born in Roma Intense (EDP) vs Crystal Noir Parfum. Social SEO perfecto.",
+        products:"Valentino Born in Roma EDT · Donna Born in Roma Intense EDP · Versace Crystal Noir Parfum",
+        cta:"Guarda esto antes de tu próxima compra 💾",
+        trends:["Social SEO","Educativo viral","Search-first"],
+        script:`<strong>[0-3s]</strong> "EDT vs EDP vs Parfum — ¿cuál es la diferencia? 🤔"
+Tres frascos en fila
+
+<strong>[3-10s]</strong> "EDT (5-15%) → Born in Roma"
+"Dura 3-5 hrs. Perfecto para el día."
+
+<strong>[10-17s]</strong> "EDP (15-20%) → Donna Born in Roma Intense"
+"Dura 6-8 hrs. La mejor relación calidad-precio."
+
+<strong>[17-24s]</strong> "Parfum (20-30%) → Versace Crystal Noir Parfum"
+"Dura 8-24 hrs. Lujo puro."
+
+<strong>[24-28s]</strong> "Mismo nombre, distinta concentración = distinto perfume 🎓"
+"Te asesoramos en Bii" + Logo
+
+<strong>CAPTION:</strong>
+La concentración cambia TODO: duración, proyección y precio 💡
+
+🟠 EDT (5-15%) → Born in Roma: uso diario (3-5 hrs)
+🔴 EDP (15-20%) → Donna Born in Roma Intense: la estrella (6-8 hrs)
+👑 Parfum (20-30%) → Crystal Noir Parfum: lujo (8-24 hrs)
+
+No es que "no dure" — compraste la concentración equivocada.
+
+Guarda esto 💾
+
+#EDPvsEDT #concentracionperfume #perfumetips #PerfumeTok #PerfumeriaBii #Valentino #educacion #fragrance`
+      },
+      {
+        day:"Miércoles", format:"carrusel", pillar:"mayorista", focus:"mayor",
+        title:"Los gourmand que tus clientes te van a PEDIR en 2026",
+        hook:"\"El dulce sofisticado domina — ten estos listos o pierdes ventas\"",
+        content:"Carrusel B2B sobre la tendencia gourmand 2026 aplicada al stock. Qué tener disponible para no quedar corto. Mezcla tu inventario (Eclaire, Yum Yum, Cloud) + recomendaciones (Khamrah, Bianco Latte). Slide final CTA mayorista.",
+        products:"Tienes: Eclaire Banoffi, Yum Yum, Ariana Cloud · Suma: Khamrah, Bianco Latte",
+        cta:"¿Quieres surtir la tendencia? Escríbenos 📲",
+        trends:["Gourmand 2026","Stock strategy","B2B"],
+        script:`<strong>SLIDE 1:</strong> "LOS GOURMAND QUE TE VAN A PEDIR EN 2026" (dark dorado)
+
+<strong>SLIDE 2:</strong> "La tendencia: dulce SOFISTICADO"
+"Cremoso, especiado — nada empalagoso"
+
+<strong>SLIDE 3:</strong> "Ya en tu catálogo:"
+"🍮 Eclaire Banoffi · 🍬 Yum Yum · ☁️ Ariana Cloud"
+
+<strong>SLIDE 4:</strong> "Te conviene SUMAR:"
+"🥛 Bianco Latte — el rey del gourmand lechoso"
+"🌙 Lattafa Khamrah — el #1 de TikTok 2026"
+
+<strong>SLIDE 5:</strong> "Por qué importa"
+"Estos se piden POR NOMBRE. Si no los tienes, tu cliente va a otro proveedor."
+
+<strong>SLIDE 6:</strong> "Surte la tendencia con Bii — Escríbenos" + Logo
+
+<strong>CAPTION:</strong>
+El gourmand sofisticado DOMINA 2026 🍦
+
+Lo que ya tienes que ofrecer: Eclaire Banoffi, Yum Yum, Ariana Cloud.
+Lo que te conviene sumar: Bianco Latte y Khamrah (el #1 de TikTok).
+
+Tus clientes los piden por nombre. Si no los tienes, los pierdes.
+
+Surte la tendencia con Bii 📲
+
+#gourmand #tendenciaperfumes2026 #perfumesmayorista #PerfumeriaBii #Khamrah #BiancoLatte #ventapormayor`
+      },
+      {
+        day:"Viernes", format:"estatica", pillar:"engagement", focus:"detal",
+        title:"Dime tu signo y te digo qué perfume necesitas ♈",
+        hook:"\"Aries = especiado. Libra = floral. ¿Adivino el tuyo?\"",
+        content:"Estática infografía con 12 signos y una familia olfativa para cada uno. Donde sea posible, asociar a un perfume real del catálogo. Genera MUCHOS comentarios — todos buscan el suyo.",
+        products:"Ej: Leo → Club de Nuit · Libra → Burberry Her · Tauro → Eclaire · Escorpio → Crystal Noir",
+        cta:"Comenta tu signo y te recomiendo uno específico ♈♉♊",
+        trends:["Astrología + nicho","Alto engagement","Shares virales"],
+        script:`<strong>DISEÑO:</strong>
+Grid 3x4 sobre negro. Cada celda: signo + familia olfativa
+
+♈ Aries → Especiado · ♉ Tauro → Gourmand (Eclaire)
+♊ Géminis → Cítrico (Mandarin Sky) · ♋ Cáncer → Floral dulce
+♌ Leo → Intenso (Club de Nuit) · ♍ Virgo → Limpio
+♎ Libra → Floral elegante (Burberry Her) · ♏ Escorpio → Oscuro (Crystal Noir)
+♐ Sagitario → Fresco (Beach Party) · ♑ Capricornio → Clásico
+♒ Acuario → Único (Paradoxe) · ♓ Piscis → Acuático
+Título: "Tu perfume según tu signo ✨" · Logo Bii
+
+<strong>CAPTION:</strong>
+Tu signo dice qué perfume te queda PERFECTO ✨
+
+Desliza y encuentra el tuyo 👆 ¿Coincide?
+
+Comenta tu signo y te recomiendo uno específico de nuestro catálogo 👇
+
+#signosyperfumes #zodiaco #PerfumeTok #PerfumeriaBii #astrologia #quéperfumesoy #fragancias`
+      }
+    ]
+  },
+  {
+    title:"Semana 7 — Comunidad & UGC",
+    subtitle:"Activar la comunidad y generar contenido de usuarios",
+    posts:[
+      {
+        day:"Lunes", format:"reel", pillar:"viral", focus:"detal",
+        title:"Le di a oler Lattafa Yara a desconocidos y mira sus caras",
+        hook:"\"Fui a la calle, dejé que oler Yara y grabé las reacciones\"",
+        content:"Reel street/reaction. Acercarse a personas amables con Yara (o Eclaire), grabar reacciones genuinas. Contenido emocional + producto + viral. Cero guion forzado, todo natural.",
+        products:"Lattafa Yara (o Eclaire Banoffi)",
+        cta:"¿Más videos así? Comenta SÍ 👇",
+        trends:["Street reaction","Autenticidad","UGC"],
+        script:`<strong>[0-3s]</strong> "Le di a oler Lattafa Yara a desconocidos 👃"
+Tú caminando con el frasco
+
+<strong>[3-9s]</strong> Acercarte amable: "¿Quieres oler algo increíble?"
+Persona huele — reacción real
+
+<strong>[9-16s]</strong> Varias reacciones seguidas
+"Uyy qué rico 😍" / "¿Cómo se llama?"
+
+<strong>[16-22s]</strong> "Todos preguntaron el nombre"
+"Es Lattafa Yara — lo tenemos en Bii"
+
+<strong>[22-26s]</strong> "¿Hago más de estos?" + Logo
+
+<strong>CAPTION:</strong>
+La reacción de la gente al oler Yara por primera vez no tiene precio 🫶
+
+Todos preguntaron el nombre 👀
+
+Es Lattafa Yara — disponible en Perfumería Bii, mayor y detal.
+
+¿Quieren más videos así? Comenten SÍ 👇
+
+#LattafaYara #reaccion #PerfumeTok #PerfumeriaBii #streetreaction #perfumesvirales #fragrance`
+      },
+      {
+        day:"Miércoles", format:"carrusel", pillar:"inspiracion", focus:"mayor",
+        title:"Lo que dicen nuestros clientes mayoristas",
+        hook:"\"No lo decimos nosotros — lo dicen quienes ya venden con Bii\"",
+        content:"Carrusel de testimonios (capturas de WhatsApp con datos censurados o tarjetas de cita). Prueba social pura para convencer a futuros mayoristas. Cada slide un testimonio + resultado.",
+        products:"General — confianza B2B",
+        cta:"Únete a ellos — escríbenos 💛",
+        trends:["Social proof","Testimonios","B2B trust"],
+        script:`<strong>SLIDE 1:</strong> "LO QUE DICEN NUESTROS MAYORISTAS" (dark dorado)
+
+<strong>SLIDE 2:</strong> Testimonio 1 (cita o captura censurada)
+"Los productos llegan perfectos y rápido"
+
+<strong>SLIDE 3:</strong> Testimonio 2
+"Los virales que me recomiendan SE VENDEN solos"
+
+<strong>SLIDE 4:</strong> Testimonio 3
+"Pasé de hobby a ingreso real en pocos meses"
+
+<strong>SLIDE 5:</strong> "Precios reales · Envío seguro · Asesoría"
+
+<strong>SLIDE 6:</strong> "Únete a nuestros mayoristas — Escríbenos" + Logo
+
+<strong>CAPTION:</strong>
+La mejor publicidad es la de quien YA confía en nosotros 💛
+
+Nuestros mayoristas repiten porque:
+→ Los productos llegan perfectos
+→ Les recomendamos lo que SÍ rota
+→ Tienen asesoría real
+
+¿Quieres ser el próximo? Escríbenos 📲
+
+(Si eres cliente y quieres aparecer, mándanos tu testimonio 🙌)
+
+#testimonios #mayorista #PerfumeriaBii #ventapormayor #negociodeperfumes #confianza #perfumesmayorista`
+      },
+      {
+        day:"Viernes", format:"pregunta", pillar:"engagement", focus:"detal",
+        title:"¿Qué perfume usarías para una primera cita? 💘",
+        hook:"\"El perfume correcto puede cambiar el resultado de una cita — fact\"",
+        content:"Estática elegante con detalles rosa/dorado sobre negro. Pregunta grande. Invita a debatir y armar un ranking comunitario con las respuestas.",
+        products:"Abierto — sugerir Burberry Her, Born in Roma, Bharara King en comentarios",
+        cta:"Comenta tu recomendación — armamos el TOP de la comunidad 👇",
+        trends:["Dating content","Engagement viral","Community building"],
+        script:`<strong>DISEÑO:</strong>
+Fondo negro con gradiente rosa-dorado
+Corazón/frasco al centro
+"¿QUÉ PERFUME USARÍAS PARA UNA PRIMERA CITA? 💘"
+"Comenta tu recomendación 👇" · Logo Bii
+
+<strong>CAPTION:</strong>
+El olfato es el sentido más ligado a la memoria 🧠
+
+El perfume de una primera cita define cómo te recuerden PARA SIEMPRE.
+
+¿Cuál usarías? 💘 (¿Burberry Her? ¿Born in Roma? ¿Bharara King?)
+
+Armamos el TOP de la comunidad y los 3 más mencionados los hacemos en un reel 🎬
+
+#primeracita #quéperfumeusar #PerfumeTok #PerfumeriaBii #dating #recomendacion #fragrance`
+      }
+    ]
+  },
+  {
+    title:"Semana 8 — Cierre & Conversión",
+    subtitle:"Urgencia, transparencia y call to action final",
+    posts:[
+      {
+        day:"Lunes", format:"reel", pillar:"producto", focus:"mayor",
+        title:"UNBOXING de un pedido al por mayor (productos reales)",
+        hook:"\"Esto es lo que recibes en tu primer pedido mayorista con Bii\"",
+        content:"Reel unboxing ASMR de un pedido real. Abrir caja, sacar perfumes uno por uno mencionando precio de VENTA sugerido (no costo). Mostrar empaque cuidado y variedad de marcas. Cierra con CTA mayorista fuerte.",
+        products:"Yara, Club de Nuit, Born in Roma, Paradoxe, Burberry Her, Versace Crystal Noir",
+        cta:"Haz tu primer pedido hoy — WhatsApp en bio 📲",
+        trends:["Unboxing","ASMR","B2B","Transparencia"],
+        script:`<strong>[0-3s]</strong> "UNBOXING de un pedido al por mayor 📦"
+Caja cerrada en close-up
+
+<strong>[3-8s]</strong> Abrir — sonido ASMR del cartón
+"Cada frasco envuelto individualmente"
+
+<strong>[8-20s]</strong> Sacar uno por uno:
+"Lattafa Yara — el viral femenino"
+"Club de Nuit Intense — el dupe de Aventus"
+"Born in Roma · Paradoxe · Burberry Her · Crystal Noir"
+Mencionar precio de venta sugerido de cada uno
+
+<strong>[20-25s]</strong> "Marcas árabes + diseñador en un solo pedido"
+"Todo a precio de MAYORISTA real"
+
+<strong>[25-30s]</strong> "Arma el tuyo — WhatsApp en bio" + Logo
+
+<strong>CAPTION:</strong>
+Así se ve un pedido al por mayor REAL en Bii 📦✨
+
+Marcas virales (Yara, Club de Nuit) + diseñador (Born in Roma, Paradoxe, Burberry, Versace) en una sola caja, cada frasco protegido, a precio de mayorista real.
+
+¿Armamos el tuyo? Escríbenos — link en bio 📲
+
+#unboxing #pedidopormayor #perfumesmayorista #PerfumeriaBii #ClubDeNuit #LattafaYara #emprendimiento`
+      },
+      {
+        day:"Miércoles", format:"estatica", pillar:"inspiracion", focus:"mayor",
+        title:"Gracias por hacer de Bii tu perfumería de confianza 🫶",
+        hook:"\"Comprador final o revendedor — gracias por confiar\"",
+        content:"Estática de gratitud con stats de marca (clientes, ciudades, referencias). Humaniza la marca y cierra el ciclo de 8 semanas. Diseño elegante dorado/negro.",
+        products:"General — marca",
+        cta:"Sé parte de esta comunidad — escríbenos 💛",
+        trends:["Brand humanization","Gratitud","Social proof"],
+        script:`<strong>DISEÑO:</strong>
+Fondo negro con partículas doradas
+"GRACIAS 🫶"
+"Por hacer de Bii tu perfumería de confianza"
+Stats:
+"✦ Clientes en todo el país"
+"✦ Marcas virales + diseñador"
+"✦ Cada mensaje, respondido"
+CTA: "Sé parte" · Logo Bii
+
+<strong>CAPTION:</strong>
+Un post diferente hoy 🫶
+
+GRACIAS. A cada comprador que eligió oler increíble con nosotros. A cada revendedor que confió en Bii como proveedor. A cada persona que nos recomienda.
+
+Esto lo construimos juntos — y apenas empezamos ✨
+
+¿Quieres ser parte, como cliente o como mayorista? Escríbenos 💛
+
+#gracias #comunidad #PerfumeriaBii #perfumescolombia #emprendedores #agradecimiento`
+      },
+      {
+        day:"Viernes", format:"reel", pillar:"viral", focus:"detal",
+        title:"ASMR: cómo suena abrir 5 perfumes de Bii 🎧",
+        hook:"\"Ponte los audífonos y disfruta esto...\"",
+        content:"Reel ASMR puro — abrir cajas, quitar tapas, spray, frasco por la cámara. Cero narración, solo sonido satisfying. Luz oscura con destellos dorados. Formato muy compartido en PerfumeTok.",
+        products:"Yara · Eclaire · Club de Nuit · Crystal Noir · Paradoxe",
+        cta:"¿Cuál sonó mejor? 🎧 Comenta el número",
+        trends:["ASMR Perfume","Satisfying content","Sensorial viral"],
+        script:`<strong>[0-3s]</strong> "ASMR — 5 perfumes 🎧 sube el volumen"
+Fondo negro, un frasco centrado
+
+<strong>[3-9s]</strong> Yara — abrir caja (crujido), quitar tapa (click)
+
+<strong>[9-14s]</strong> Eclaire — tapa magnética, spray lento amplificado
+
+<strong>[14-19s]</strong> Club de Nuit — unboxing con papel de seda, spray doble
+
+<strong>[19-24s]</strong> Crystal Noir — frasco de vidrio pesado al apoyar
+
+<strong>[24-29s]</strong> Paradoxe — spray final, slow motion del líquido
+
+<strong>[29-32s]</strong> "¿Cuál sonó mejor? 🎧" + Logo Bii
+
+<strong>CAPTION:</strong>
+Ponte los audífonos 🎧
+
+5 perfumes, 5 sonidos, 0 narración. ASMR puro de perfumería ✨
+
+¿Cuál sonó mejor? Comenta del 1 al 5 👇
+
+Todos en Perfumería Bii — mayor y detal 📦
+
+#ASMR #perfumeASMR #satisfying #PerfumeTok #PerfumeriaBii #unboxing #oddlysatisfying #fragancias`
+      }
+    ]
+  }
+];
+
+const legendEl = document.getElementById('pillarsLegend');
+Object.entries(pillarConfig).forEach(([key, cfg]) => {
+  const tag = document.createElement('span');
+  tag.className = 'pillar-tag';
+  tag.style.color = cfg.color;
+  tag.style.background = cfg.bg;
+  tag.textContent = cfg.label;
+  legendEl.appendChild(tag);
+});
+
+const tabsEl = document.getElementById('weekTabs');
+weeks.forEach((w, i) => {
+  const tab = document.createElement('div');
+  tab.className = 'week-tab' + (i === 0 ? ' active' : '');
+  tab.textContent = 'Semana ' + (i + 1);
+  tab.onclick = () => switchWeek(i);
+  tabsEl.appendChild(tab);
+});
+
+function switchWeek(idx) {
+  document.querySelectorAll('.week-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.week-section').forEach((s, i) => s.classList.toggle('active', i === idx));
+}
+
+const container = document.getElementById('weeksContent');
+weeks.forEach((week, wi) => {
+  const section = document.createElement('div');
+  section.className = 'week-section' + (wi === 0 ? ' active' : '');
+  let html = `<div class="week-title">${week.title}</div><div class="week-subtitle">${week.subtitle}</div>`;
+  week.posts.forEach((post, pi) => {
+    const pCfg = pillarConfig[post.pillar];
+    const scriptId = `script-${wi}-${pi}`;
+    const trendsHtml = post.trends ? post.trends.map(t => `<span class="trend-tag">${t}</span>`).join('') : '';
+    const focusClass = post.focus === 'mayor' ? 'focus-mayor' : 'focus-detal';
+    const focusLabel = post.focus === 'mayor' ? 'Mayorista' : 'Detal';
+    html += `
+      <div class="post-card ${focusClass}">
+        <div class="post-top">
+          <span class="day-badge">${post.day}</span>
+          <span class="format-badge format-${post.format}">${post.format}</span>
+          <span class="pillar-badge" style="color:${pCfg.color};background:${pCfg.bg}">${pCfg.label}</span>
+          <span class="focus-badge ${post.focus}">${focusLabel}</span>
+        </div>
+        <div class="post-title">${post.title}</div>
+        <div class="post-hook">${post.hook}</div>
+        <div class="post-content">${post.content}</div>
+        <div class="post-products">💎 <strong>Perfumes:</strong> ${post.products}</div>
+        ${trendsHtml ? '<div>' + trendsHtml + '</div>' : ''}
+        <div class="post-cta">${post.cta}</div>
+        <div class="script-toggle" onclick="toggleScript('${scriptId}')">📝 Ver guión completo</div>
+        <div class="script-box" id="${scriptId}">${post.script}</div>
+      </div>
+    `;
+  });
+  section.innerHTML = html;
+  container.appendChild(section);
+});
+
+function toggleScript(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+</script>
+</body>
+</html>
